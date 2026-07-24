@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: #0b0b0f;
+            font-family: Arial, sans-serif;
+            color: #ffffff;
+        }
+        .container {
+            width: 400px;
+            margin: 120px auto;
+            background: #151522;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 0 25px rgba(138, 43, 226, 0.5);
+            text-align: center;
+        }
+        h2 {
+            color: #b084ff;
+        }
+        a {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: #7b2cff;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+        a:hover {
+            background: #5a1ecf;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Welcome {{ user }}</h2>
+    <p>Login Successful</p>
+        <a href="{{ url_for('faculty_dashboard') }}">Faculty Dashboard</a>
+
+
+    <a href="{{ url_for('index') }}">Logout</a>
+</div>
+
+</body>
+</html>

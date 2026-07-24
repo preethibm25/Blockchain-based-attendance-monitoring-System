@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mark Attendance</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+        }
+
+        table {
+            margin: auto;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 10px 20px;
+        }
+
+        .present-btn {
+            background-color: #4CAF50;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .absent-btn {
+            background-color: #f44336;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            cursor: pointer;
+        }
+
+        .selected {
+            border: 3px solid black;
+        }
+
+        .submit-btn {
+            background-color: blue;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+        }
+    </style>
+
+    <script>
+        function markAttendance(student, value) {
+            document.getElementById(student).value = value;
+
+            // highlight selected button
+            let buttons = document.getElementsByClassName(student);
+            for (let btn of buttons) {
+                btn.classList.remove("selected");
+            }
+
+            event.target.classList.add("selected");
+        }
+    </script>
+</head>
+
+<body>
+
+<h2>Mark Attendance</h2>
+
+{% if locked %}
+    <p style="color:red;">❌ Attendance already submitted.</p>
+{% elif expired %}
+    <p style="color:red;">⏱️ Time expired! Attendance closed.</p>
+{% else %}
+    <p style="color:green;">✔ Attendance window active.</p>
+{% endif %}
+
+<form method="POST">
+
+<table border="1">
+    <tr>
+        <th>Student ID</th>
+        <th>Attendance</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+        <td>{{ student }}</td>
+        <td>
+
+            <!-- Hidden input -->
+            <input type="hidden" name="{{ student }}" id="{{ student }}">
+
+            <!-- Buttons -->
+            <button type="button"
+                    class="present-btn {{ student }}"
+                    onclick="markAttendance('{{ student }}','Present')"
+                    {% if locked or expired %}disabled{% endif %}>
+                ✔ Present
+            </button>
+
+            <button type="button"
+                    class="absent-btn {{ student }}"
+                    onclick="markAttendance('{{ student }}','Absent')"
+                    {% if locked or expired %}disabled{% endif %}>
+                ✖ Absent
+            </button>
+
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+
+<button type="submit" class="submit-btn"
+        {% if locked or expired %}disabled{% endif %}>
+    Submit Attendance
+</button>
+
+</form>
+
+</body>
+</html>

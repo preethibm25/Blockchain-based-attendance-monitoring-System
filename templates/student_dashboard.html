@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #0b0b0f;
+            padding: 30px;
+            color: white;
+        }
+
+        .card {
+            background: #151522;
+            padding: 25px;
+            width: 90%;
+            max-width: 800px;
+            margin: auto;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.5);
+        }
+
+        h2 {
+            color: #b084ff;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            border: 1px solid #444;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #222;
+        }
+
+        .present {
+            color: #00ff88;
+            font-weight: bold;
+        }
+
+        .absent {
+            color: #ff4d4d;
+            font-weight: bold;
+        }
+
+        .summary {
+            margin-top: 15px;
+            padding: 10px;
+            background: #1e1e2f;
+            border-radius: 6px;
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 18px;
+            background-color: #7b2cff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+        }
+
+        .back-btn:hover {
+            background-color: #5a1ecf;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Welcome, {{ sid }}</h2>
+
+    <h3>Your Attendance Records</h3>
+
+    {% if records %}
+
+    <!-- ✅ SUMMARY -->
+    {% set total = records|length %}
+    {% set present = records|selectattr('status', 'equalto', 'Present')|list|length %}
+    {% set percentage = (present / total * 100) if total > 0 else 0 %}
+
+    <div class="summary">
+        <p><b>Total Classes:</b> {{ total }}</p>
+        <p><b>Present:</b> {{ present }}</p>
+        <p><b>Attendance %:</b> {{ "%.2f"|format(percentage) }}%</p>
+    </div>
+
+    <!-- ✅ TABLE -->
+    <table>
+        <tr>
+            <th>Faculty</th>
+            <th>Status</th>
+            <th>Date & Time</th>
+            <th>Hash</th>
+        </tr>
+
+        {% for r in records %}
+        <tr>
+            <td>{{ r.faculty }}</td>
+            <td class="{{ 'present' if r.status == 'Present' else 'absent' }}">
+                {{ r.status }}
+            </td>
+            <td>{{ r.timestamp }}</td>
+            <td style="font-size: 11px;">{{ r.hash }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    {% else %}
+        <p>Attendance not marked yet.</p>
+    {% endif %}
+
+    <a href="{{ url_for('index') }}" class="back-btn">⬅ Back to Home</a>
+</div>
+
+</body>
+</html>

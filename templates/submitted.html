@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Submitted</title>
+</head>
+<body>
+
+<h2>Attendance Submitted Successfully!</h2>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>Student ID</th>
+        <th>Status</th>
+    </tr>
+
+    {% for student, status in attendance.items() %}
+    <tr>
+        <td>{{ student }}</td>
+        <td>{{ status }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+<br>
+<!-- Back button to home or dashboard -->
+<a href="/">Back</a>
+
+</body>
+</html>
